@@ -1,0 +1,132 @@
+.dial-editor .selected-file,
+.dial-editor .stepper,
+.dial-editor .time-field small,
+.dial-editor .time-grid[hidden],
+.dial-editor .dial-precision {
+  display: none;
+}
+
+.dial-editor .show-precision .dial-precision { display: block; }
+.dial-editing, .dial-cut-list { display: grid; gap: 8px; }
+
+.dial-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 15px;
+}
+
+.dial-precision-toggle {
+  min-height: 28px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dial-editor .time-grid { gap: 7px; }
+
+.dial-editor .time-field {
+  padding: 7px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f5f8fc;
+}
+
+.dial-title { margin-bottom: 7px; text-align: center; font-size: 14px; }
+.dial-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px;
+}
+
+.dial-wheel {
+  display: grid;
+  grid-template-rows: 22px 44px 22px;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9f0f8;
+  touch-action: none;
+}
+
+.dial-wheel .dial-adjacent {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #516788;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial-wheel .dial-adjacent:hover:not(:disabled) { background: #d9ecfa; }
+.dial-wheel .dial-adjacent:disabled { cursor: default; }
+
+.dial-editor .dial-wheel .dial-value {
+  min-height: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #b9dff3;
+  border-inline: 0;
+  border-radius: 0;
+  background: #dff2fd;
+  font-size: clamp(16px, 70cqi, 32px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dial-editor .dial-value:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.dial-editor .dial-value::placeholder { color: #687b98; }
+.dial-editor .dial-unit { font-size: 12px; font-weight: 700; }
+.dial-editor .time-tools { grid-template-columns: minmax(0, 1fr) auto; gap: 3px; margin-bottom: 0; }
+.dial-editor .time-tools > .tiny-button { padding-inline: 3px; min-height: 30px; }
+
+.dial-editor .dial-precision {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.dial-editor .dial-precision input {
+  min-height: 29px;
+  margin: 2px 0 0;
+  padding: 2px;
+  font-size: 13px;
+}
+
+.dial-cut-list .add-cut { width: auto; min-height: 29px; padding: 3px 6px; font-size: 12px; }
+
+.dial-cut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 3px;
+  padding: 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.dial-cut-row.is-selected { border-color: #95d2f3; background: #eff8fd; }
+.dial-cut-row > .tiny-button { padding-inline: 3px; min-height: 29px; white-space: nowrap; }
+
+.dial-cut-select {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  min-width: 0;
+  min-height: 29px;
+  padding: 3px 2px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+}
+
+.dial-cut-select span { color: #192744; font-size: 14px; font-weight: 750; font-variant-numeric: tabular-nums; }
