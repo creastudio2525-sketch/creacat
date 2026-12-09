@@ -162,11 +162,11 @@ el('export').onclick=()=>{
     el('status').textContent='動画の長さに収まる開始秒と終了秒を指定してください。';
     return;
   }
-  if(file.size>=2147483648) {el('status').textContent='このテスト版の対象は2 GiB未満の素材です。';return;}
+  if(file.size>=2147483648) {el('status').textContent='2 GiB未満の素材を選んでください。';return;}
   row.start=start;
   row.end=end;
   video.pause();
-  worker=new Worker('./cut-worker.js');
+  worker=new Worker('./cut-worker.js?v=1.0.0');
   controls();
   el('status').textContent='準備中…';
   worker.onerror=()=>{finish();el('status').textContent='書き出しに失敗しました。通信と空きメモリをご確認ください。';};
