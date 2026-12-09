@@ -50,9 +50,10 @@ function showPreview(row) {
   if (!row) return;
   previewURL = URL.createObjectURL(row.file);
   video.onloadedmetadata = () => {
-    if (current() !== row || !Number.isFinite(video.duration)) return;
-    row.duration = Math.round(video.duration*1000)/1000;
-    if (row.end === null) row.end = row.duration;
+    const selected = current();
+    if (selected?.id !== row.id || !Number.isFinite(video.duration)) return;
+    selected.duration = Math.round(video.duration*1000)/1000;
+    if (selected.end === null) selected.end = selected.duration;
     controls();
   };
   video.onerror = () => {
@@ -129,7 +130,19 @@ el('sample').onclick=async()=>{
 el('undo').onclick=()=>restore(previous,following);
 el('redo').onclick=()=>restore(following,previous);
 for(const key of ['start','end']) {
-  el(key).onchange=()=>edit(key,el(key).value===''?null:el(key).valueAsNumber);
+  const field = el(key);
+  let typing = false;
+  field.onblur = () => { typing = false; };
+  field.oninput = () => {
+    const row = current();
+    if (!row || worker) return;
+    if (!typing) remember();
+    typing = true;
+    row[key] = field.value === '' ? null : field.valueAsNumber;
+    clearResult();
+    el('undo').disabled = false;
+    el('redo').disabled = true;
+  };
   el(key==='start'?'markStart':'markEnd').onclick=()=>edit(key,Math.round(video.currentTime*1000)/1000);
 }
 for(const delta of [-10,-5,-3,-1,-0.5,0.5,1,3,5,10]) {
@@ -143,12 +156,15 @@ el('export').onclick=()=>{
   const row=current();
   if(!row || worker) return;
   clearResult();
-  const {start,end,file,duration}=row;
+  const {file,duration}=row;
+  const start=el('start').valueAsNumber, end=el('end').valueAsNumber;
   if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||(duration!==null && end>duration)) {
     el('status').textContent='動画の長さに収まる開始秒と終了秒を指定してください。';
     return;
   }
   if(file.size>=2147483648) {el('status').textContent='このテスト版の対象は2 GiB未満の素材です。';return;}
+  row.start=start;
+  row.end=end;
   video.pause();
   worker=new Worker('./cut-worker.js');
   controls();
