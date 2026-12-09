@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreaCut | 動画カット</title><link rel="stylesheet" href="./style.css"><script defer src="./editor.js"></script>
+<header><strong>CreaCut</strong><span>動画カット</span><small>ブラウザ テスト版</small></header>
+<main>
+<section><h2>素材一覧</h2><div class="actions"><button id="pick" class="accent">＋ 素材を追加</button><input id="files" type="file" accept="video/*,.mov,.mp4" multiple hidden><button id="sample">サンプルを試す</button></div>
+<div class="actions history"><button id="undo" disabled>↶ 戻る</button><button id="redo" disabled>↷ 進む</button></div><ul id="list"></ul></section>
+<section><h2>カット範囲</h2><fieldset id="range" disabled><div class="time"><label>開始（秒）<input type="number" step=".001" min="0" id="start"></label><button id="markStart">ここから</button></div>
+<div class="time"><label>終了（秒）<input type="number" step=".001" min="0" id="end"></label><button id="markEnd">ここまで</button></div></fieldset>
+<button id="export" class="primary wide" disabled>MP4を書き出す</button><button id="cancel" hidden>中止</button><a id="download" hidden>MP4を保存</a>
+<p id="status" role="status" aria-live="polite"></p></section>
+<section class="preview"><h2>プレビュー</h2><video controls playsinline id="video"></video><div id="seek" aria-label="再生位置を移動"></div><p id="filename"></p></section>
+</main></html>
